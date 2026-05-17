@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>图书管理</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书馆管理系统</div>
+        <a href="/admin/index">首页</a>
+        <a href="/admin/books" class="active">图书管理</a>
+        <a href="/admin/users">用户管理</a>
+        <a href="/admin/records">借阅记录</a>
+        <a href="/logout">退出登录</a>
+    </div>
+
+    <div class="main">
+        <div class="breadcrumb">首页 / 图书管理</div>
+
+        <div class="card">
+            <form action="/admin/books" method="get">
+                搜索：<input type="text" name="keyword" placeholder="书名/作者" value="{{keyword}}">
+                <button>搜索</button>
+            </form>
+
+            <h4>添加图书</h4>
+            <form action="/admin/book/add" method="post">
+                书名：<input type="text" name="name" required>
+                作者：<input type="text" name="author" required>
+                库存：<input type="number" name="count" required>
+                
+                分类：
+                <select name="category" required>
+                    <option value="文学类">文学类</option>
+                    <option value="理工类">理工类</option>
+                    <option value="计算机类">计算机类</option>
+                    <option value="经管类">经管类</option>
+                    <option value="教育类">教育类</option>
+                    <option value="历史类">历史类</option>
+                    <option value="艺术类">艺术类</option>
+                    <option value="其他类">其他类</option>
+                </select>
+
+                可借天数：<input type="number" name="borrow_days" value="30" required>
+                <button type="submit">添加</button>
+            </form>
+
+            <!-- ✅ 新增：Excel批量导入功能 -->
+            <h4>批量导入图书（Excel）</h4>
+            <form action="/admin/book/import" method="post" enctype="multipart/form-data">
+                <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+                <button type="submit">上传并导入</button>
+            </form>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>书名</th>
+                    <th>作者</th>
+                    <th>分类</th>
+                    <th>可借天数</th>
+                    <th>库存</th>
+                    <th>操作</th>
+                </tr>
+                {% for b in books %}
+                <tr>
+                    <td>{{b[0]}}</td>
+                    <td>{{b[1]}}</td>
+                    <td>{{b[2]}}</td>
+                    <td>{{b[4]}}</td>
+                    <td>{{b[5]}}</td>
+                    <td>{{b[3]}}</td>
+                    <td>
+                        <a href="/admin/book/edit/{{b[0]}}">修改</a>
+                        <a href="/admin/book/delete/{{b[0]}}">删除</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

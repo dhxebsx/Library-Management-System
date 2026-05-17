@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>图书借阅</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书借阅系统</div>
+        <a href="/user/index" class="active">图书借阅</a>
+        <a href="/user/records">我的借阅记录</a>
+        <a href="/user/center">个人中心</a>
+        <a href="/change_pwd">修改密码</a>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="main">
+        <div class="breadcrumb">首页 / 图书借阅</div>
+        <div class="card">
+            <form action="/user/index" method="get">
+                分类：
+                <select name="category">
+                    <option value="全部">全部</option>
+                    {% for c in cate_list %}
+                    <option value="{{c}}" {% if now_cate==c %}selected{% endif %}>{{c}}</option>
+                    {% endfor %}
+                </select>
+                关键词：<input type="text" name="keyword" value="{{keyword}}">
+                <button>搜索</button>
+            </form>
+            <table>
+                <tr><th>ID</th><th>书名</th><th>作者</th><th>分类</th><th>借阅天数</th><th>库存</th><th>操作</th></tr>
+                {% for b in books %}
+                <tr>
+                    <td>{{b[0]}}</td>
+                    <td>{{b[1]}}</td>
+                    <td>{{b[2]}}</td>
+                    <td>{{b[4]}}</td>
+                    <td>{{b[5]}}</td>
+                    <td>{{b[3]}}</td>
+                    <td>
+                        {% if b[3]>0 %}
+                        <a href="/borrow/{{b[0]}}">借阅</a>
+                        {% else %}
+                        已借完
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

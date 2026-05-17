@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书馆管理系统</div>
+        <a href="/admin/index">首页</a>
+        <a href="/admin/books">图书管理</a>
+        <a href="/admin/users" class="active">用户管理</a>
+        <a href="/admin/records">借阅记录</a>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="main">
+        <div class="breadcrumb">首页 / 用户管理</div>
+        <div class="card">
+            <form action="/admin/user/add" method="post">
+                账号：<input name="username" required>
+                密码：<input name="password" required>
+                姓名：<input name="nickname" required>
+                学号：<input name="stu_id" required>
+                <button>添加用户</button>
+            </form>
+            <table>
+                <tr><th>ID</th><th>账号</th><th>姓名</th><th>学号</th><th>角色</th></tr>
+                {% for u in users %}
+                <tr>
+                    <td>{{u[0]}}</td>
+                    <td>{{u[1]}}</td>
+                    <td>{{u[4]}}</td>
+                    <td>{{u[5]}}</td>
+                    <td>{{u[3]}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>管理员首页</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书馆管理系统</div>
+        <a href="/admin/index" class="active">首页</a>
+        <a href="/admin/books">图书管理</a>
+        <a href="/admin/users">用户管理</a>
+        <a href="/admin/records">借阅记录</a>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="main">
+        <div class="breadcrumb">首页 / 管理员首页</div>
+        <div class="stats-row">
+            <div class="stat-card">
+                <p>图书总数</p>
+                <div class="num">{{book_total}}</div>
+            </div>
+            <div class="stat-card">
+                <p>用户总数</p>
+                <div class="num">{{user_total}}</div>
+            </div>
+            <div class="stat-card">
+                <p>借阅记录</p>
+                <div class="num">{{record_total}}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

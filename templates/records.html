@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的借阅记录</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书借阅系统</div>
+        <a href="/user/index">图书借阅</a>
+        <a href="/user/records" class="active">我的借阅记录</a>
+        <a href="/user/center">个人中心</a>
+        <a href="/change_pwd">修改密码</a>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="main">
+        <div class="breadcrumb">首页 / 我的借阅记录</div>
+        <div class="card">
+            <table>
+                <tr><th>ID</th><th>书名</th><th>借阅时间</th><th>归还时间</th><th>状态</th><th>操作</th></tr>
+                {% for r in records %}
+                <tr>
+                    <td>{{r[0]}}</td>
+                    <td>{{r[1]}}</td>
+                    <td>{{r[2]}}</td>
+                    <td>{{r[3]}}</td>
+                    <td>{{r[4]}}</td>
+                    <td>
+                        {% if r[4] == '未归还' %}
+                        <a href="/request_return/{{r[0]}}">申请归还</a>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

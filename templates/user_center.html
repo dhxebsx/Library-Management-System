@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">图书借阅系统</div>
+        <a href="/user/index">图书借阅</a>
+        <a href="/user/records">我的借阅记录</a>
+        <a href="/user/center" class="active">个人中心</a>
+        <a href="/change_pwd">修改密码</a>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="main">
+        <div class="breadcrumb">首页 / 个人中心</div>
+        <div class="card">
+            <h3>个人信息中心</h3>
+            <p>账号：{{user[1]}}</p>
+            <p>姓名：{{user[4]}}</p>
+            <p>学号：{{user[5]}}</p>
+            <p>在借图书：{{borrow_num}} 本</p>
+        </div>
+    </div>
+</body>
+</html>
